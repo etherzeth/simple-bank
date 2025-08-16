@@ -2,7 +2,7 @@
 pragma solidity 0.8.30;
 
 contract SimpleBank {
-    mapping (address => uint) internal balances;
+    mapping(address => uint256) internal balances;
 
     // State Variabels
     address private owner;
@@ -18,11 +18,10 @@ contract SimpleBank {
     }
 
     // Modifier
-    modifier onlyOwner {
+    modifier onlyOwner() {
         require(msg.sender == owner, "Not Owner");
         _;
     }
-
 
     // Check Owner
     function checkOwner() public view returns (address) {
@@ -47,17 +46,16 @@ contract SimpleBank {
     function withdraw(uint256 _amount) external onlyOwner {
         if (_amount <= totals) {
             if (_amount <= balances[msg.sender]) {
-            balances[msg.sender] -= _amount;
+                balances[msg.sender] -= _amount;
             }
             totals -= _amount;
 
-            (bool sent, ) = msg.sender.call{value: _amount}("");
+            (bool sent,) = msg.sender.call{value: _amount}("");
             require(sent, "transfer failed");
         } else {
             revert Insufficient();
         }
     }
-
 
     // Check Total Balance
     function checkBalances(address _addr) public view returns (uint256) {
@@ -72,5 +70,4 @@ contract SimpleBank {
     fallback() external payable {
         revert("Function does not exist");
     }
-    
 }

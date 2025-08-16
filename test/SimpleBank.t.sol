@@ -8,8 +8,8 @@ contract SimpleBankTest is Test {
     SimpleBank public simpleBank;
 
     address user = address(0xABCD);
-    address owner = address (0xBEEF);
-    
+    address owner = address(0xBEEF);
+
     function setUp() public {
         vm.startPrank(owner);
         simpleBank = new SimpleBank();
@@ -51,9 +51,9 @@ contract SimpleBankTest is Test {
     function testWithdrawSucceedsIfOwner() public {
         vm.startPrank(owner);
         simpleBank.deposit{value: 0.1 ether}();
-        
+
         simpleBank.withdraw(0.1 ether);
-        
+
         vm.stopPrank();
 
         assertEq(simpleBank.checkBalances(owner), 0);
@@ -70,9 +70,9 @@ contract SimpleBankTest is Test {
         vm.stopPrank();
     }
 
-    function testWithdrawSuccess() public{
+    function testWithdrawSuccess() public {
         vm.prank(user);
-        simpleBank.deposit{value: 5  ether}();
+        simpleBank.deposit{value: 5 ether}();
 
         vm.startPrank(owner);
         simpleBank.withdraw(5 ether);
